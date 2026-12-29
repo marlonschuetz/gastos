@@ -74,6 +74,9 @@ $('itens').innerHTML = [...FIXOS,'Mercado','Farmácia','Restaurante','Uber','Com
 chips($('pag'), PAG, 'pag'); chips($('cat'), CAT, 'cat'); chips($('quem'), QUEM, 'quem');
 const padrao = () => hoje().startsWith(String(ANO)) ? hoje() : ANO + '-01-01';
 $('data').value = padrao();
+// Máscara de moeda: os dígitos entram pela direita (1 → 0,01; 1234 → 12,34).
+const mascara = el => { const d = el.value.replace(/\D/g,'').replace(/^0+/,'').slice(0,11); el.value = d ? (parseInt(d,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}) : ''; };
+$('valor').addEventListener('input', () => mascara($('valor')));
 ['valor','item','data'].forEach(i => $(i).addEventListener('input', () => {
   if (i === 'item' && FIXOS.some(f => f.toLowerCase() === $('item').value.trim().toLowerCase())) { st.cat = 'Residência/Fixos'; chips($('cat'), CAT, 'cat'); }
   dest();
